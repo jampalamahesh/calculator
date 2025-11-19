@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylish Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calculator {
+            width: 320px;
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .display {
+            width: 100%;
+            height: 70px;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 32px;
+            text-align: right;
+            border: none;
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            padding: 18px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.07);
+        }
+
+        .equal {
+            background: #00c3ff !important;
+        }
+
+        .equal:hover {
+            background: #009dc2 !important;
+        }
+
+        .operator {
+            color: #00c3ff;
+            font-weight: 600;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="calculator">
+        <input type="text" class="display" id="screen" disabled>
+
+        <div class="buttons">
+            <button onclick="clearScreen()">AC</button>
+            <button onclick="deleteChar()">Del</button>
+            <button class="operator" onclick="press('/')">÷</button>
+            <button class="operator" onclick="press('*')">×</button>
+
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button class="operator" onclick="press('-')">−</button>
+
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button class="operator" onclick="press('+')">+</button>
+
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+            <button onclick="press('0')">0</button>
+            <button onclick="press('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        let screen = document.getElementById("screen");
+
+        function press(value) {
+            screen.value += value;
+        }
+
+        function clearScreen() {
+            screen.value = "";
+        }
+
+        function deleteChar() {
+            screen.value = screen.value.slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                screen.value = eval(screen.value);
+            } catch {
+                screen.value = "Error";
+            }
+        }
+    </script>
+
+</body>
+</html>
